@@ -2481,7 +2481,7 @@
     "src/routes/api/public/home.ts": "sha256:a78afc5731599f7cc4e3a1ff5f290f1e356111a34469b4c187fbb682fe9c28ed",
     "src/routes/api/public/items.$id.duplicate.ts": "sha256:dcc345c9c0bbe3907c315d16e28f77a1cce9da0929349c690a824125b7fff9f4",
     "src/routes/api/public/items.$id.photos.ts": "sha256:0a7b3b72f4eceebfef7a03052b14f4829c29aa4d62f7bb05022e8bc6855ad521",
-    "src/routes/api/public/items.$id.ts": "sha256:d7de8fff3dd3872428c4c36a9e3e6de855771815d08e7493c2b856083991991c",
+    "src/routes/api/public/items.$id.ts": "sha256:11c314c200fb58a511843ffd05efb36e6a3bdf117993dc19a576e6557bd4728c",
     "src/routes/api/public/items.ts": "sha256:dfb2947d7e0b1898345c406740cf4cb0ee1fb8f245e1ce7d0781f13bc7095994",
     "src/routes/api/public/links.ts": "sha256:272cf688dc22d0340c2693468670fff22bbfd774dfa84132636a7b7854fde367",
     "src/routes/api/public/locations.$id.open.ts": "sha256:9e2f2b8b0de57203dbd8e0e0ac472c6f793161ceb639d1c23f91c052e00ebd80",
@@ -2489,7 +2489,7 @@
     "src/routes/api/public/locations.$id.ts": "sha256:741ce812a0e52857d3f9518a043af5248d95391a61fa2d4cc20b28b51b34b13d",
     "src/routes/api/public/locations.ts": "sha256:43947eb249d7e6363d2ca30b648437e15bd9928e23de4ff99fef31835c58fe05",
     "src/routes/api/public/photos.$id.ts": "sha256:c3ac7a39953c7eb01b067122cec384d7f58b337b90213246950bc86e8a2b0cf1",
-    "src/routes/api/public/profile.ts": "sha256:96739d328bc3f0995ccf502ca04bc82c0665e4c8dfbb107347b05b25df237127",
+    "src/routes/api/public/profile.ts": "sha256:7ab8b5f75c9fa73926f0899dc732479afb9cb3072532b3f6cafbee7c0c05a32f",
     "src/routes/api/public/qr.ts": "sha256:cc33cc1d4da9412b678408e4212d669b4e2964902fb22167d2dc6e00d57f8d47",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
