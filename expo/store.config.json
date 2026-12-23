@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Stash: Home Inventory",
+        "subtitle": "Organize Items, Boxes & Storag",
+        "description": "Know what you own and exactly where it is.\n\nStash is a home inventory app that keeps your belongings organized. Add an item with a photo, a quantity, a description and tags, then file it in a location and a category so it is easy to find later.\n\nPrint a QR label for any box, shelf or room. Point your camera at the label and see what is inside, no digging required.\n\nWhen you need something, type a name, a tag, a category or a place into search. Recent searches are saved so you can repeat them quickly.\n\nWhat you can do:\n\nPhotograph items with your camera or choose a picture from your library.\n\nCreate your own locations and categories, and nest one place inside another.\n\nMark the things you reach for most as favorites.\n\nSwitch themes to suit your taste.\n\nCreate an account to keep your inventory tied to you, with password reset by email and account deletion available in the app.\n\nStop buying duplicates and stop hunting through boxes. Start with one shelf and build from there.",
+        "keywords": [
+          "catalog",
+          "declutter",
+          "labels",
+          "qr",
+          "scanner",
+          "storage",
+          "tracker",
+          "moving",
+          "closet",
+          "garage",
+          "organizer"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Stash: Home Inventory",
+        "shortDescription": "Catalog your belongings, print QR box labels and find anything fast.",
+        "fullDescription": "Stash is a home inventory app for people who want to know what they own and where it is kept. Instead of opening every box in the garage, you can look it up in seconds.\n\nAdd each item with a photo, a quantity, a description and tags. Then assign it to a location and a category so the whole collection stays tidy. Locations can sit inside other locations, which suits a shelf in a closet or a bin in a cupboard.\n\nEvery location can have its own QR label. Print it, stick it on the container, and later point your phone camera at the label to see the contents right away. If a label is damaged, you can generate a fresh code.\n\nSearch covers item names, tags, categories and places. The app remembers recent searches, and suggests categories and tags to try, so repeat lookups take a tap.\n\nHighlights:\n\n- Take a photo with the camera or pick one from your gallery\n- Build your own categories and locations\n- Scan labels to browse the contents of a box\n- Keep favorites close for things you use often\n- Choose a theme that suits you\n- Sign in with email, reset a forgotten password, or delete your account from within the app\n\nUseful for moving house, sorting a workshop, tracking tools, or keeping a record of household belongings. Set up one shelf today, label it, and expand whenever you like."
+      }
+    }
+  }
+}
