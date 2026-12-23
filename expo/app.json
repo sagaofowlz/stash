@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "Stash",
     "slug": "pe301d45ec79f43b08a805985b539a6df",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pe301d45ec79f43b08a805985b539a6df",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,24 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Stash uses the camera to scan the QR label on a storage box and open its contents.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Stash lets you choose existing photos of your belongings to attach to an item.",
+          "cameraPermission": "Stash uses the camera to photograph your belongings so you can recognise them later.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.pe301d45ec79f43b08a805985b539a6df"

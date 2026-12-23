@@ -1,14 +1,20 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import Constants from "expo-constants";
-import { Stack, ThemeProvider } from "expo-router";
+import { LibreCaslonDisplay_400Regular } from "@expo-google-fonts/libre-caslon-display";
+import {
+  LibreCaslonText_400Regular,
+  LibreCaslonText_400Regular_Italic,
+  LibreCaslonText_700Bold,
+} from "@expo-google-fonts/libre-caslon-text";
+import { useFonts } from "expo-font";
+import { router, Stack, ThemeProvider, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { colorScheme } from "nativewind";
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -16,8 +22,10 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { loadAppearance } from "../lib/appearance";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { SessionProvider, useAuth } from "../lib/session";
+import { fonts, navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -25,7 +33,21 @@ declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
 
-const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
+const AUTH_SCREENS = new Set(["sign-in", "sign-up", "forgot-password"]);
+
+/** Keeps signed-out people on the sign-in screens and signed-in people out of them. */
+function AuthGate() {
+  const { session, loading } = useAuth();
+  const segments = useSegments();
+  const first = segments[0] as string | undefined;
+  useEffect(() => {
+    if (loading) return;
+    const onAuthScreen = first !== undefined && AUTH_SCREENS.has(first);
+    if (!session && !onAuthScreen) router.replace("/sign-in");
+    else if (session && onAuthScreen) router.replace("/");
+  }, [session, loading, first]);
+  return null;
+}
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -58,10 +80,18 @@ export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
 
+  const colors = useThemeColors();
+  const [appearanceReady, setAppearanceReady] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({
+    LibreCaslonText_400Regular,
+    LibreCaslonText_400Regular_Italic,
+    LibreCaslonText_700Bold,
+    LibreCaslonDisplay_400Regular,
+  });
+
   useLayoutEffect(() => {
-    // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
-    if (Platform.OS !== "web") return;
-    colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+    // Stash opens dark; the person's saved choice of the light theme is applied before the first screen draws.
+    loadAppearance().finally(() => setAppearanceReady(true));
   }, []);
 
   useLayoutEffect(() => {
@@ -71,7 +101,16 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !appearanceReady || (!fontsLoaded && !fontError)) return null;
+
+  const header = {
+    headerShown: true,
+    headerStyle: { backgroundColor: colors.background },
+    headerTintColor: colors.foreground,
+    headerShadowVisible: false,
+    headerTitleStyle: { fontFamily: fonts.display, fontSize: 19, color: colors.foreground },
+    headerBackButtonDisplayMode: "minimal",
+  } as const;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -84,15 +123,35 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+                <SessionProvider>
+                  <AuthGate />
+                  <ExpandHost>
+                    <LovableApiGate>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          ...platformStackOptions,
+                          contentStyle: { backgroundColor: colors.background },
+                        }}
+                      >
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="sign-in" />
+                        <Stack.Screen name="sign-up" />
+                        <Stack.Screen name="forgot-password" />
+                        <Stack.Screen name="item/[id]" options={{ ...header, title: "" }} />
+                        <Stack.Screen name="item/form" options={{ ...header, title: "New item" }} />
+                        <Stack.Screen name="location/[id]" options={{ ...header, title: "" }} />
+                        <Stack.Screen name="location/form" options={{ ...header, title: "New location" }} />
+                        <Stack.Screen name="location/label" options={{ ...header, title: "QR label" }} />
+                        <Stack.Screen name="pick-location" options={{ ...header, title: "Choose a location" }} />
+                        <Stack.Screen name="items" options={{ ...header, title: "Items" }} />
+                        <Stack.Screen name="account" options={{ ...header, title: "Account settings" }} />
+                        <Stack.Screen name="privacy" options={{ ...header, title: "Privacy" }} />
+                      </Stack>
+                    </LovableApiGate>
+                  </ExpandHost>
+                </SessionProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

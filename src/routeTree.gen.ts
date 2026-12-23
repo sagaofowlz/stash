@@ -10,33 +10,292 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
+import { Route as ApiPublicExportRouteImport } from './routes/api/public/export'
+import { Route as ApiPublicHomeRouteImport } from './routes/api/public/home'
+import { Route as ApiPublicItemsRouteImport } from './routes/api/public/items'
+import { Route as ApiPublicLinksRouteImport } from './routes/api/public/links'
+import { Route as ApiPublicLocationsRouteImport } from './routes/api/public/locations'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
+import { Route as ApiPublicQrRouteImport } from './routes/api/public/qr'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicCategoriesIdRouteImport } from './routes/api/public/categories.$id'
+import { Route as ApiPublicItemsIdRouteImport } from './routes/api/public/items.$id'
+import { Route as ApiPublicLocationsIdRouteImport } from './routes/api/public/locations.$id'
+import { Route as ApiPublicPhotosIdRouteImport } from './routes/api/public/photos.$id'
+import { Route as ApiPublicItemsIdDuplicateRouteImport } from './routes/api/public/items.$id.duplicate'
+import { Route as ApiPublicItemsIdPhotosRouteImport } from './routes/api/public/items.$id.photos'
+import { Route as ApiPublicLocationsIdOpenRouteImport } from './routes/api/public/locations.$id.open'
+import { Route as ApiPublicLocationsIdQrRouteImport } from './routes/api/public/locations.$id.qr'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
+  id: '/api/public/categories',
+  path: '/api/public/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicExportRoute = ApiPublicExportRouteImport.update({
+  id: '/api/public/export',
+  path: '/api/public/export',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHomeRoute = ApiPublicHomeRouteImport.update({
+  id: '/api/public/home',
+  path: '/api/public/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicItemsRoute = ApiPublicItemsRouteImport.update({
+  id: '/api/public/items',
+  path: '/api/public/items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLinksRoute = ApiPublicLinksRouteImport.update({
+  id: '/api/public/links',
+  path: '/api/public/links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLocationsRoute = ApiPublicLocationsRouteImport.update({
+  id: '/api/public/locations',
+  path: '/api/public/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicQrRoute = ApiPublicQrRouteImport.update({
+  id: '/api/public/qr',
+  path: '/api/public/qr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCategoriesIdRoute = ApiPublicCategoriesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicCategoriesRoute,
+} as any)
+const ApiPublicItemsIdRoute = ApiPublicItemsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicItemsRoute,
+} as any)
+const ApiPublicLocationsIdRoute = ApiPublicLocationsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicLocationsRoute,
+} as any)
+const ApiPublicPhotosIdRoute = ApiPublicPhotosIdRouteImport.update({
+  id: '/api/public/photos/$id',
+  path: '/api/public/photos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicItemsIdDuplicateRoute =
+  ApiPublicItemsIdDuplicateRouteImport.update({
+    id: '/duplicate',
+    path: '/duplicate',
+    getParentRoute: () => ApiPublicItemsIdRoute,
+  } as any)
+const ApiPublicItemsIdPhotosRoute = ApiPublicItemsIdPhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => ApiPublicItemsIdRoute,
+} as any)
+const ApiPublicLocationsIdOpenRoute =
+  ApiPublicLocationsIdOpenRouteImport.update({
+    id: '/open',
+    path: '/open',
+    getParentRoute: () => ApiPublicLocationsIdRoute,
+  } as any)
+const ApiPublicLocationsIdQrRoute = ApiPublicLocationsIdQrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => ApiPublicLocationsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRouteWithChildren
+  '/api/public/export': typeof ApiPublicExportRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/items': typeof ApiPublicItemsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/locations': typeof ApiPublicLocationsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/qr': typeof ApiPublicQrRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/categories/$id': typeof ApiPublicCategoriesIdRoute
+  '/api/public/items/$id': typeof ApiPublicItemsIdRouteWithChildren
+  '/api/public/locations/$id': typeof ApiPublicLocationsIdRouteWithChildren
+  '/api/public/photos/$id': typeof ApiPublicPhotosIdRoute
+  '/api/public/items/$id/duplicate': typeof ApiPublicItemsIdDuplicateRoute
+  '/api/public/items/$id/photos': typeof ApiPublicItemsIdPhotosRoute
+  '/api/public/locations/$id/open': typeof ApiPublicLocationsIdOpenRoute
+  '/api/public/locations/$id/qr': typeof ApiPublicLocationsIdQrRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRouteWithChildren
+  '/api/public/export': typeof ApiPublicExportRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/items': typeof ApiPublicItemsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/locations': typeof ApiPublicLocationsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/qr': typeof ApiPublicQrRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/categories/$id': typeof ApiPublicCategoriesIdRoute
+  '/api/public/items/$id': typeof ApiPublicItemsIdRouteWithChildren
+  '/api/public/locations/$id': typeof ApiPublicLocationsIdRouteWithChildren
+  '/api/public/photos/$id': typeof ApiPublicPhotosIdRoute
+  '/api/public/items/$id/duplicate': typeof ApiPublicItemsIdDuplicateRoute
+  '/api/public/items/$id/photos': typeof ApiPublicItemsIdPhotosRoute
+  '/api/public/locations/$id/open': typeof ApiPublicLocationsIdOpenRoute
+  '/api/public/locations/$id/qr': typeof ApiPublicLocationsIdQrRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRouteWithChildren
+  '/api/public/export': typeof ApiPublicExportRoute
+  '/api/public/home': typeof ApiPublicHomeRoute
+  '/api/public/items': typeof ApiPublicItemsRouteWithChildren
+  '/api/public/links': typeof ApiPublicLinksRoute
+  '/api/public/locations': typeof ApiPublicLocationsRouteWithChildren
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/qr': typeof ApiPublicQrRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/categories/$id': typeof ApiPublicCategoriesIdRoute
+  '/api/public/items/$id': typeof ApiPublicItemsIdRouteWithChildren
+  '/api/public/locations/$id': typeof ApiPublicLocationsIdRouteWithChildren
+  '/api/public/photos/$id': typeof ApiPublicPhotosIdRoute
+  '/api/public/items/$id/duplicate': typeof ApiPublicItemsIdDuplicateRoute
+  '/api/public/items/$id/photos': typeof ApiPublicItemsIdPhotosRoute
+  '/api/public/locations/$id/open': typeof ApiPublicLocationsIdOpenRoute
+  '/api/public/locations/$id/qr': typeof ApiPublicLocationsIdQrRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/privacy'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/categories'
+    | '/api/public/export'
+    | '/api/public/home'
+    | '/api/public/items'
+    | '/api/public/links'
+    | '/api/public/locations'
+    | '/api/public/profile'
+    | '/api/public/qr'
+    | '/api/public/version'
+    | '/api/public/categories/$id'
+    | '/api/public/items/$id'
+    | '/api/public/locations/$id'
+    | '/api/public/photos/$id'
+    | '/api/public/items/$id/duplicate'
+    | '/api/public/items/$id/photos'
+    | '/api/public/locations/$id/open'
+    | '/api/public/locations/$id/qr'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/privacy'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/categories'
+    | '/api/public/export'
+    | '/api/public/home'
+    | '/api/public/items'
+    | '/api/public/links'
+    | '/api/public/locations'
+    | '/api/public/profile'
+    | '/api/public/qr'
+    | '/api/public/version'
+    | '/api/public/categories/$id'
+    | '/api/public/items/$id'
+    | '/api/public/locations/$id'
+    | '/api/public/photos/$id'
+    | '/api/public/items/$id/duplicate'
+    | '/api/public/items/$id/photos'
+    | '/api/public/locations/$id/open'
+    | '/api/public/locations/$id/qr'
+  id:
+    | '__root__'
+    | '/'
+    | '/privacy'
+    | '/reset-password'
+    | '/api/public/account'
+    | '/api/public/categories'
+    | '/api/public/export'
+    | '/api/public/home'
+    | '/api/public/items'
+    | '/api/public/links'
+    | '/api/public/locations'
+    | '/api/public/profile'
+    | '/api/public/qr'
+    | '/api/public/version'
+    | '/api/public/categories/$id'
+    | '/api/public/items/$id'
+    | '/api/public/locations/$id'
+    | '/api/public/photos/$id'
+    | '/api/public/items/$id/duplicate'
+    | '/api/public/items/$id/photos'
+    | '/api/public/locations/$id/open'
+    | '/api/public/locations/$id/qr'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRouteWithChildren
+  ApiPublicExportRoute: typeof ApiPublicExportRoute
+  ApiPublicHomeRoute: typeof ApiPublicHomeRoute
+  ApiPublicItemsRoute: typeof ApiPublicItemsRouteWithChildren
+  ApiPublicLinksRoute: typeof ApiPublicLinksRoute
+  ApiPublicLocationsRoute: typeof ApiPublicLocationsRouteWithChildren
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
+  ApiPublicQrRoute: typeof ApiPublicQrRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicPhotosIdRoute: typeof ApiPublicPhotosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +307,224 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/categories': {
+      id: '/api/public/categories'
+      path: '/api/public/categories'
+      fullPath: '/api/public/categories'
+      preLoaderRoute: typeof ApiPublicCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/export': {
+      id: '/api/public/export'
+      path: '/api/public/export'
+      fullPath: '/api/public/export'
+      preLoaderRoute: typeof ApiPublicExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/home': {
+      id: '/api/public/home'
+      path: '/api/public/home'
+      fullPath: '/api/public/home'
+      preLoaderRoute: typeof ApiPublicHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/items': {
+      id: '/api/public/items'
+      path: '/api/public/items'
+      fullPath: '/api/public/items'
+      preLoaderRoute: typeof ApiPublicItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/links': {
+      id: '/api/public/links'
+      path: '/api/public/links'
+      fullPath: '/api/public/links'
+      preLoaderRoute: typeof ApiPublicLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/locations': {
+      id: '/api/public/locations'
+      path: '/api/public/locations'
+      fullPath: '/api/public/locations'
+      preLoaderRoute: typeof ApiPublicLocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/qr': {
+      id: '/api/public/qr'
+      path: '/api/public/qr'
+      fullPath: '/api/public/qr'
+      preLoaderRoute: typeof ApiPublicQrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/categories/$id': {
+      id: '/api/public/categories/$id'
+      path: '/$id'
+      fullPath: '/api/public/categories/$id'
+      preLoaderRoute: typeof ApiPublicCategoriesIdRouteImport
+      parentRoute: typeof ApiPublicCategoriesRoute
+    }
+    '/api/public/items/$id': {
+      id: '/api/public/items/$id'
+      path: '/$id'
+      fullPath: '/api/public/items/$id'
+      preLoaderRoute: typeof ApiPublicItemsIdRouteImport
+      parentRoute: typeof ApiPublicItemsRoute
+    }
+    '/api/public/locations/$id': {
+      id: '/api/public/locations/$id'
+      path: '/$id'
+      fullPath: '/api/public/locations/$id'
+      preLoaderRoute: typeof ApiPublicLocationsIdRouteImport
+      parentRoute: typeof ApiPublicLocationsRoute
+    }
+    '/api/public/photos/$id': {
+      id: '/api/public/photos/$id'
+      path: '/api/public/photos/$id'
+      fullPath: '/api/public/photos/$id'
+      preLoaderRoute: typeof ApiPublicPhotosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/items/$id/duplicate': {
+      id: '/api/public/items/$id/duplicate'
+      path: '/duplicate'
+      fullPath: '/api/public/items/$id/duplicate'
+      preLoaderRoute: typeof ApiPublicItemsIdDuplicateRouteImport
+      parentRoute: typeof ApiPublicItemsIdRoute
+    }
+    '/api/public/items/$id/photos': {
+      id: '/api/public/items/$id/photos'
+      path: '/photos'
+      fullPath: '/api/public/items/$id/photos'
+      preLoaderRoute: typeof ApiPublicItemsIdPhotosRouteImport
+      parentRoute: typeof ApiPublicItemsIdRoute
+    }
+    '/api/public/locations/$id/open': {
+      id: '/api/public/locations/$id/open'
+      path: '/open'
+      fullPath: '/api/public/locations/$id/open'
+      preLoaderRoute: typeof ApiPublicLocationsIdOpenRouteImport
+      parentRoute: typeof ApiPublicLocationsIdRoute
+    }
+    '/api/public/locations/$id/qr': {
+      id: '/api/public/locations/$id/qr'
+      path: '/qr'
+      fullPath: '/api/public/locations/$id/qr'
+      preLoaderRoute: typeof ApiPublicLocationsIdQrRouteImport
+      parentRoute: typeof ApiPublicLocationsIdRoute
+    }
   }
 }
 
+interface ApiPublicCategoriesRouteChildren {
+  ApiPublicCategoriesIdRoute: typeof ApiPublicCategoriesIdRoute
+}
+
+const ApiPublicCategoriesRouteChildren: ApiPublicCategoriesRouteChildren = {
+  ApiPublicCategoriesIdRoute: ApiPublicCategoriesIdRoute,
+}
+
+const ApiPublicCategoriesRouteWithChildren =
+  ApiPublicCategoriesRoute._addFileChildren(ApiPublicCategoriesRouteChildren)
+
+interface ApiPublicItemsIdRouteChildren {
+  ApiPublicItemsIdDuplicateRoute: typeof ApiPublicItemsIdDuplicateRoute
+  ApiPublicItemsIdPhotosRoute: typeof ApiPublicItemsIdPhotosRoute
+}
+
+const ApiPublicItemsIdRouteChildren: ApiPublicItemsIdRouteChildren = {
+  ApiPublicItemsIdDuplicateRoute: ApiPublicItemsIdDuplicateRoute,
+  ApiPublicItemsIdPhotosRoute: ApiPublicItemsIdPhotosRoute,
+}
+
+const ApiPublicItemsIdRouteWithChildren =
+  ApiPublicItemsIdRoute._addFileChildren(ApiPublicItemsIdRouteChildren)
+
+interface ApiPublicItemsRouteChildren {
+  ApiPublicItemsIdRoute: typeof ApiPublicItemsIdRouteWithChildren
+}
+
+const ApiPublicItemsRouteChildren: ApiPublicItemsRouteChildren = {
+  ApiPublicItemsIdRoute: ApiPublicItemsIdRouteWithChildren,
+}
+
+const ApiPublicItemsRouteWithChildren = ApiPublicItemsRoute._addFileChildren(
+  ApiPublicItemsRouteChildren,
+)
+
+interface ApiPublicLocationsIdRouteChildren {
+  ApiPublicLocationsIdOpenRoute: typeof ApiPublicLocationsIdOpenRoute
+  ApiPublicLocationsIdQrRoute: typeof ApiPublicLocationsIdQrRoute
+}
+
+const ApiPublicLocationsIdRouteChildren: ApiPublicLocationsIdRouteChildren = {
+  ApiPublicLocationsIdOpenRoute: ApiPublicLocationsIdOpenRoute,
+  ApiPublicLocationsIdQrRoute: ApiPublicLocationsIdQrRoute,
+}
+
+const ApiPublicLocationsIdRouteWithChildren =
+  ApiPublicLocationsIdRoute._addFileChildren(ApiPublicLocationsIdRouteChildren)
+
+interface ApiPublicLocationsRouteChildren {
+  ApiPublicLocationsIdRoute: typeof ApiPublicLocationsIdRouteWithChildren
+}
+
+const ApiPublicLocationsRouteChildren: ApiPublicLocationsRouteChildren = {
+  ApiPublicLocationsIdRoute: ApiPublicLocationsIdRouteWithChildren,
+}
+
+const ApiPublicLocationsRouteWithChildren =
+  ApiPublicLocationsRoute._addFileChildren(ApiPublicLocationsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicCategoriesRoute: ApiPublicCategoriesRouteWithChildren,
+  ApiPublicExportRoute: ApiPublicExportRoute,
+  ApiPublicHomeRoute: ApiPublicHomeRoute,
+  ApiPublicItemsRoute: ApiPublicItemsRouteWithChildren,
+  ApiPublicLinksRoute: ApiPublicLinksRoute,
+  ApiPublicLocationsRoute: ApiPublicLocationsRouteWithChildren,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
+  ApiPublicQrRoute: ApiPublicQrRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicPhotosIdRoute: ApiPublicPhotosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

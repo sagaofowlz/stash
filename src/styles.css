@@ -156,3 +156,33 @@
     color: var(--color-foreground);
   }
 }
+
+/* Stash: obsidian ground, oxblood ink, ivory lettering. The web pages are always dark. */
+:root,
+.dark {
+  --background: oklch(0.178 0.003 286);
+  --foreground: oklch(0.937 0.008 50);
+  --card: oklch(0.228 0.008 350);
+  --card-foreground: oklch(0.937 0.008 50);
+  --popover: oklch(0.228 0.008 350);
+  --popover-foreground: oklch(0.937 0.008 50);
+  --primary: oklch(0.375 0.095 8);
+  --primary-foreground: oklch(0.937 0.008 50);
+  --secondary: oklch(0.265 0.01 350);
+  --secondary-foreground: oklch(0.937 0.008 50);
+  --muted: oklch(0.265 0.01 350);
+  --muted-foreground: oklch(0.64 0.012 0);
+  --accent: oklch(0.265 0.01 350);
+  --accent-foreground: oklch(0.937 0.008 50);
+  --destructive: oklch(0.68 0.14 25);
+  --destructive-foreground: oklch(0.178 0.003 286);
+  --border: oklch(0.297 0.011 350);
+  --input: oklch(0.297 0.011 350);
+  --ring: oklch(0.52 0.115 8);
+  --rose: oklch(0.72 0.09 5);
+}
+
+@theme inline {
+  --color-rose: var(--rose);
+  --font-display: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+}
