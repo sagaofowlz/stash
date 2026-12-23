@@ -4,6 +4,7 @@ import { createContext, type ReactNode, useContext } from "react";
 import { supabase } from "../integrations/supabase/client";
 import { getAppLinks } from "./api.gen";
 import { clearQueries } from "./query";
+import { SAMPLE_SESSION, useSampleData } from "./sample-data";
 import { useSession as useSupabaseSession } from "./supabase-auth";
 
 const SessionContext = createContext<{ session: Session | null; loading: boolean }>({ session: null, loading: true });
@@ -12,8 +13,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   return <SessionContext.Provider value={useSupabaseSession()}>{children}</SessionContext.Provider>;
 }
 
+const SAMPLE_AUTH = { session: SAMPLE_SESSION, loading: false };
+
 export function useAuth() {
-  return useContext(SessionContext);
+  const real = useContext(SessionContext);
+  // Sample-data mode shows a made-up person in place of whoever is signed in.
+  return useSampleData() ? SAMPLE_AUTH : real;
 }
 
 /** Says what went wrong with sign-in in the person's words. */

@@ -8,7 +8,7 @@ import {
   LibreCaslonText_700Bold,
 } from "@expo-google-fonts/libre-caslon-text";
 import { useFonts } from "expo-font";
-import { router, Stack, ThemeProvider, useSegments } from "expo-router";
+import { router, Stack, ThemeProvider, useGlobalSearchParams, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Platform } from "react-native";
@@ -25,6 +25,7 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { getProfile } from "../lib/api.gen";
 import { applyAccountAppearance, loadAppearance } from "../lib/appearance";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { SAMPLE_PARAM, sampleDataOn, setSampleData } from "../lib/sample-data";
 import { SessionProvider, useAuth } from "../lib/session";
 import { fonts, navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -41,17 +42,24 @@ function AuthGate() {
   const { session, loading } = useAuth();
   const segments = useSegments();
   const first = segments[0] as string | undefined;
+  // A link with lovable-sample-data=1 shows made-up belongings, for store screenshots; =0 or a restart ends it.
+  const sampleParam = useGlobalSearchParams()[SAMPLE_PARAM];
+  useEffect(() => {
+    if (sampleParam === "1") setSampleData(true);
+    else if (sampleParam === "0") setSampleData(false);
+  }, [sampleParam]);
   useEffect(() => {
     if (loading) return;
+    if (sampleParam === "1" || (sampleParam !== "0" && sampleDataOn())) return;
     const onAuthScreen = first !== undefined && AUTH_SCREENS.has(first);
     if (!session && !onAuthScreen) router.replace("/sign-in");
     else if (session && onAuthScreen) router.replace("/");
-  }, [session, loading, first]);
+  }, [session, loading, first, sampleParam]);
 
   // The theme chosen on another phone follows the account to this one.
   const userId = session?.user.id;
   useEffect(() => {
-    if (!userId) return;
+    if (!userId || userId === "sample-user") return;
     getProfile()
       .then((profile) => {
         if (profile.theme === "dark" || profile.theme === "light") applyAccountAppearance(profile.theme);

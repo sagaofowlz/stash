@@ -2,6 +2,7 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ApiError } from "./api.gen";
+import { sampleQuery, useSampleData } from "./sample-data";
 import { supabase } from "../integrations/supabase/client";
 
 const cache = new Map<string, unknown>();
@@ -41,7 +42,11 @@ export interface QueryResult<T> {
 }
 
 /** Reads through the API: shows what it last had at once, reads again when the screen comes into view. */
-export function useQuery<T>(key: string | null, fetcher: () => Promise<T>): QueryResult<T> {
+export function useQuery<T>(realKey: string | null, realFetcher: () => Promise<T>): QueryResult<T> {
+  // In sample-data mode every read answers with made-up records, kept apart from the account's own.
+  const sample = useSampleData();
+  const key = sample && realKey ? `sample:${realKey}` : realKey;
+  const fetcher = sample && realKey ? () => sampleQuery(realKey) as Promise<T> : realFetcher;
   const [, bump] = useState(0);
   const [failed, setFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
