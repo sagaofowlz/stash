@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { ChevronRight, Download, LogOut, type LucideIcon, Settings, ShieldCheck } from "lucide-react-native";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, Text as RNText, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -11,7 +11,7 @@ import { useToast } from "@/components/ui/Toast";
 import { exportData, getProfile, updateProfile } from "@/lib/api.gen";
 import { type Appearance, setAppearance, useAppearance } from "@/lib/appearance";
 import { readable } from "@/lib/layout";
-import { failureMessage, useQuery } from "@/lib/query";
+import { failureMessage, setQueryData, useQuery } from "@/lib/query";
 import { saveTextFile } from "@/lib/save-file";
 import { signOutEverywhere, useAuth } from "@/lib/session";
 import { formatDate, initials } from "@/lib/stash";
@@ -86,15 +86,11 @@ export default function Profile() {
   const stats = profile.data?.stats;
   const name = profile.data?.displayName ?? "";
 
-  // The theme chosen on another phone follows the account to this one.
-  const savedTheme = profile.data?.theme;
-  useEffect(() => {
-    if (savedTheme === "dark" || savedTheme === "light") setAppearance(savedTheme);
-  }, [savedTheme]);
-
   const chooseAppearance = (next: Appearance) => {
     setAppearance(next);
-    updateProfile({ theme: next }).catch(() => toast.show({ message: "Theme changed on this phone only" }));
+    updateProfile({ theme: next })
+      .then((saved) => setQueryData("profile", saved))
+      .catch(() => toast.show({ message: "Theme changed on this phone only" }));
   };
 
   const runExport = async () => {

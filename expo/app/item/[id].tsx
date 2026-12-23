@@ -223,7 +223,7 @@ export default function ItemDetail() {
               onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
               renderItem={({ item: photo, index }) => (
                 <Pressable
-                  accessibilityRole="imagebutton"
+                  accessibilityRole="button"
                   accessibilityLabel={`Photo ${index + 1} of ${item.photos.length}. Open full size`}
                   onPress={() => setViewer(index)}
                 >

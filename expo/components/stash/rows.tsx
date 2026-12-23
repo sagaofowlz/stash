@@ -63,12 +63,12 @@ export function Photo({ item, size, radius = 14 }: { item: Pick<Item, "photos" |
 }
 
 /** Where a thing is, as a catalogue line: Bedroom → Closet → Box 04. */
-export function PathLine({ path, className }: { path: string; className?: string }) {
+export function PathLine({ path, className, lines = 1 }: { path: string; className?: string; lines?: number }) {
   const c = useThemeColors();
   return (
-    <View className={cn("flex-row items-center gap-inline", className)}>
-      <MapPin size={13} color={path ? c.link : c.mutedForeground} strokeWidth={1.8} />
-      <Text numberOfLines={1} className={cn("flex-1 text-[13px]", path ? "text-link" : "text-muted-foreground")}>
+    <View className={cn("flex-row items-start gap-inline", className)}>
+      <MapPin size={13} style={{ marginTop: 3 }} color={path ? c.link : c.mutedForeground} strokeWidth={1.8} />
+      <Text numberOfLines={lines} className={cn("flex-1 text-[13px] leading-[18px]", path ? "text-link" : "text-muted-foreground")}>
         {path || "Not placed yet"}
       </Text>
     </View>
@@ -92,7 +92,7 @@ export function ItemRow({ item, path, last }: { item: Item; path: string; last?:
       >
         <View className="flex-1 gap-inline">
           <Text className="text-[17px] font-medium leading-[22px] text-foreground">{item.name}</Text>
-          <PathLine path={path} />
+          <PathLine path={path} lines={2} />
         </View>
         <View className="items-end gap-inline">
           {item.categoryName ? <Text className="text-[13px] text-muted-foreground">{item.categoryName}</Text> : null}
@@ -117,7 +117,7 @@ export function ItemCard({ item, path, width = 148 }: { item: Item; path: string
         <Text numberOfLines={2} className="text-[15px] font-medium leading-[20px] text-foreground">
           {item.name}
         </Text>
-        <PathLine path={path} />
+        <PathLine path={path} lines={3} />
       </View>
     </Pressable>
   );

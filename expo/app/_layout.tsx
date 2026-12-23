@@ -22,7 +22,8 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
-import { loadAppearance } from "../lib/appearance";
+import { getProfile } from "../lib/api.gen";
+import { applyAccountAppearance, loadAppearance } from "../lib/appearance";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { SessionProvider, useAuth } from "../lib/session";
 import { fonts, navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
@@ -46,6 +47,17 @@ function AuthGate() {
     if (!session && !onAuthScreen) router.replace("/sign-in");
     else if (session && onAuthScreen) router.replace("/");
   }, [session, loading, first]);
+
+  // The theme chosen on another phone follows the account to this one.
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!userId) return;
+    getProfile()
+      .then((profile) => {
+        if (profile.theme === "dark" || profile.theme === "light") applyAccountAppearance(profile.theme);
+      })
+      .catch(() => undefined);
+  }, [userId]);
   return null;
 }
 

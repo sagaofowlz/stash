@@ -26,7 +26,17 @@ export async function loadAppearance(): Promise<void> {
   }
 }
 
+let chosenHere = false;
+
+/** The theme saved with the account, applied unless the person has just picked one on this phone. */
+export function applyAccountAppearance(next: Appearance) {
+  if (chosenHere || next === current) return;
+  apply(next);
+  void AsyncStorage.setItem(KEY, next).catch(() => undefined);
+}
+
 export function setAppearance(next: Appearance) {
+  chosenHere = true;
   if (next === current) return;
   apply(next);
   void AsyncStorage.setItem(KEY, next).catch(() => undefined);

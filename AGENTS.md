@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The product is the Expo phone app in `expo/`; the web app in `src/` is its backend plus the pages that email links open. Why: the user asked for an iPhone and Android app.
+- Phone screens read and write data only through operations in `src/routes/api/public/` via `expo/lib/api.gen.ts`; shared schemas live in `src/lib/api-schemas/`, database helpers in `src/lib/stash.server.ts`. Why: installed builds depend on that contract.
+- Inventory is relational (items, item_photos, categories, locations with parent_id, qr_codes, tags, item_tags, favorites), every row owner-scoped by RLS. Why: private per-user inventories.
+- Photos go to the private `item-photos` bucket under `<user id>/<item id>/`, shrunk on the phone first, and are shown through one-hour signed links. Why: privacy and mobile data use.
+- Native modules added after the scaffold (camera, image picker, print, sharing) load through `hasNative()` in `expo/lib/native.ts`. Why: a missing module must not crash an older installed shell.
+- Pure phone rules live in `expo/lib/stash.ts` with tests in `expo/lib/stash.test.ts` (`bun test` from `expo/`).

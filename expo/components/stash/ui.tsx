@@ -160,19 +160,26 @@ export function SectionTitle({ children, action }: { children: string; action?: 
 
 export function Chip({ label, selected, onPress, icon: Icon }: { label: string; selected?: boolean; onPress?: () => void; icon?: LucideIcon }) {
   const c = useThemeColors();
+  const box = cn(
+    "flex-row items-center gap-inline rounded-full border-hairline px-inset",
+    selected ? "border-primary bg-primary" : "border-border bg-card",
+  );
+  const content = (
+    <>
+      {Icon ? <Icon size={15} color={selected ? c.primaryForeground : c.mutedForeground} strokeWidth={1.8} /> : null}
+      <Text className={cn("text-[15px]", selected ? "font-semibold text-primary-foreground" : "text-foreground")}>{label}</Text>
+    </>
+  );
+  // Without an action it is a plain label, not something to press.
+  if (!onPress) return <View className={cn(box, "min-h-[36px]")}>{content}</View>;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected }}
-      disabled={!onPress}
       onPress={onPress}
-      className={cn(
-        "min-h-[44px] flex-row items-center gap-inline rounded-full border-hairline px-inset active:opacity-75",
-        selected ? "border-primary bg-primary" : "border-border bg-card",
-      )}
+      className={cn(box, "min-h-[44px] active:opacity-75")}
     >
-      {Icon ? <Icon size={15} color={selected ? c.primaryForeground : c.mutedForeground} strokeWidth={1.8} /> : null}
-      <Text className={cn("text-[15px]", selected ? "font-semibold text-primary-foreground" : "text-foreground")}>{label}</Text>
+      {content}
     </Pressable>
   );
 }

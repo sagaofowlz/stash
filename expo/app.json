@@ -48,7 +48,12 @@
       ]
     ],
     "android": {
-      "package": "app.pe301d45ec79f43b08a805985b539a6df"
-    }
+      "package": "app.pe301d45ec79f43b08a805985b539a6df",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#702C3D"
+      }
+    },
+    "backgroundColor": "#111112"
   }
 }
